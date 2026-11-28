@@ -74,7 +74,7 @@ export async function capture({ url, selector, timeout = 30000, scales = [{ devi
         );
       }
 
-      const buffer = await element.screenshot({ type: "webp", quality: 80 });
+      const buffer = await element.screenshot({ type: "webp", quality: 80, omitBackground: true });
       results.push(buffer);
       console.log(`[capturer] screenshot ${deviceScaleFactor}x — ${Date.now() - t}ms, ${buffer.length} bytes`);
     }
